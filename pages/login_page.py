@@ -3,6 +3,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 
+VALID_NAME = ''
+VALID_PASSWORD = ''
 
 class LoginPage:
 
