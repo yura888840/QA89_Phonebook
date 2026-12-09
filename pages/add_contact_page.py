@@ -2,8 +2,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 
+from pages.base_page import BasePage
 
-class ContactPage:
+class ContactPage(BasePage):
     ADD_NAV_LINK = (By.CSS_SELECTOR, "[href='/add']")
     NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder='Name']")
     LAST_NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder='Last Name']")
@@ -12,37 +13,28 @@ class ContactPage:
     ADDRESS_INPUT = (By.CSS_SELECTOR, "input[placeholder='Address']")
     DESCRIPTION_INPUT = (By.CSS_SELECTOR, "input[placeholder='description']")
 
-    SAVE_BTN = (By.XPATH, "//button[b[text()='']]")
-
-    def __init__(self, driver):
-        self.driver = driver
+    SAVE_BTN = (By.XPATH, "//button[b[text()='Save']]")
 
     def open_contact_form(self):
-        self.driver.find_element(*self.ADD_NAV_LINK).click()
+        self.click(self.ADD_NAV_LINK)
 
     def fill_name(self, name):
-        self.driver.find_element(*self.NAME_INPUT).clear()
-        self.driver.find_element(*self.NAME_INPUT).send_keys(name)
+        self.fill(self.NAME_INPUT, name)
 
     def fill_last_name(self, lastname):
-        self.driver.find_element(*self.LAST_NAME_INPUT).clear()
-        self.driver.find_element(*self.LAST_NAME_INPUT).send_keys(lastname)
+        self.fill(self.LAST_NAME_INPUT, lastname)
 
     def fill_phone(self, phone):
-        self.driver.find_element(*self.PHONE_INPUT).clear()
-        self.driver.find_element(*self.PHONE_INPUT).send_keys(phone)
+        self.fill(self.PHONE_INPUT, phone)
 
     def fill_email(self, email):
-        self.driver.find_element(*self.EMAIL_INPUT).clear()
-        self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
+        self.fill(self.EMAIL_INPUT, email)
 
     def fill_address(self, address):
-            self.driver.find_element(*self.ADDRESS_INPUT).clear()
-            self.driver.find_element(*self.ADDRESS_INPUT).send_keys(address)
+        self.fill(self.ADDRESS_INPUT, address)
 
     def fill_description(self, description):
-        self.driver.find_element(*self.DESCRIPTION_INPUT).clear()
-        self.driver.find_element(*self.DESCRIPTION_INPUT).send_keys(description)
+        self.fill(self.DESCRIPTION_INPUT, description)
 
     def fill_contact_form(self, contact):
         self.fill_name(contact.first_name)
@@ -53,7 +45,7 @@ class ContactPage:
         self.fill_name(contact.description)
 
     def submit_contact(self):
-        self.driver.find_element(*self.SAVE_BTN).click()
+        self.click(self.SAVE_BTN)
 
     def contact_card_visible(self, phone):
         locator = (By.XPATH, f"//h3[text()='{phone}']")
@@ -73,4 +65,9 @@ class ContactPage:
         # )
         #
         # return element.is_displayed()
+
+    def create_contact(self, contact):
+        self.open_contact_form()
+        self.fill_contact_form(contact)
+        self.submit_contact()
 
