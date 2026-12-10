@@ -19,10 +19,10 @@ Move to base class only what is nessessary
 
 
 For info: 
-Top down approach :
+Top down approach : from base class to specific implementation of class
 
-Architecture of framework
+This is related to Architecture of framework
 
 Drawbacks :
-можно много упустить - можно создать много универсальных методов, которые могут не понадобится
+You could easily overlook a lot—or, conversely, you could end up creating many universal methods that might never be needed.
 
